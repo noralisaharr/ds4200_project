@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Makes a Michelin Restaurant?</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Vega libraries: these render the charts Altair exports as JSON -->
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
+</head>
+<body>
+
+  <header class="cover">
+    <div class="cover-inner">
+      <h1>What makes a Michelin restaurant?</h1>
+      <p class="byline">Nora Harr, Rania Khan, and Gabriella Schwarz &mdash; DS4200</p>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="prose">
+      <p class="lede">
+        The Michelin Guide began as a free booklet from a tire company, meant to get
+        people driving. Today a Michelin star is the most prestigious honor a restaurant
+        can earn. We looked at the 275 starred restaurants in the United States to ask
+        who can afford them, where they are, and what sets them apart.
+      </p>
+      <p>
+        Michelin only reviews a handful of US regions, so the map reflects where
+        inspectors go as much as where great food is.
+      </p>
+    </section>
+
+    <section>
+      <div class="prose">
+        <h2>Where are the stars?</h2>
+        <p>Replace this with a sentence or two on what the map shows.</p>
+      </div>
+      <figure>
+        <div class="plate"><div id="vis-map" class="vis"></div></div>
+        <figcaption>
+          Each dot is a starred restaurant. Color shows cuisine group and size shows
+          star count. Use the buttons to filter by stars, click the legend to isolate a
+          cuisine, and hover over a dot for details.
+        </figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="prose">
+        <h2>Which states have the most stars?</h2>
+        <p>Replace this with your takeaway from the state chart.</p>
+      </div>
+      <figure>
+        <div class="plate">
+          <img class="static-chart" src="charts/states.png"
+               alt="Bar chart of the number of Michelin-starred restaurants in each US state, sorted from most to fewest.">
+        </div>
+        <figcaption>Number of Michelin-starred restaurants in each state.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <div class="prose">
+        <h2>Can price buy a star?</h2>
+        <p>Replace this with your takeaway from the price chart.</p>
+      </div>
+      <figure>
+        <div class="plate"><div id="vis-price" class="vis"></div></div>
+        <figcaption>
+          Number of restaurants at each price tier (1 = $ to 4 = $$$$) for each award.
+          Darker squares mean more restaurants.
+        </figcaption>
+      </figure>
+    </section>
+
+  </main>
+
+  <footer class="prose">
+    <h2>Data and sources</h2>
+    <p>
+      Restaurant data: Michelin Guide restaurants dataset by Jerry Ng, Kaggle.
+      State boundaries: us-atlas, based on US Census Bureau cartographic boundary files.
+    </p>
+  </footer>
+
+  <script>
+    // Map each chart container to the JSON file Altair saved.
+    // To add a chart: add a <div id="vis-something"> above and a line here.
+    const charts = {
+      "#vis-map": "charts/map.json",
+      "#vis-price": "charts/price.json",
+    };
+
+    for (const [target, spec] of Object.entries(charts)) {
+      vegaEmbed(target, spec, { actions: false }).catch(() => {
+        document.querySelector(target).innerHTML =
+          `<p class="vis-error">Couldn't load <code>${spec}</code>. Check that the file
+           exists and that the page is running from a local server or GitHub Pages,
+           not opened directly as a file.</p>`;
+      });
+    }
+  </script>
+</body>
+</html>

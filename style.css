@@ -1,0 +1,162 @@
+/* ---------- Colors and type ---------- */
+:root {
+  --guide-red: #A6192E;      /* the red Michelin guidebook cover */
+  --cover-text: #FFFFFF;
+  --page: #F6F7F9;           /* cool off-white page */
+  --ink: #1D2229;            /* body text */
+  --muted: #5B6470;          /* captions */
+  --rule: #D9DDE3;
+  --plate: #FFFFFF;          /* charts always sit on white so Altair colors look right */
+
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --guide-red: #8E1426;
+    --page: #15181D;
+    --ink: #E6E8EB;
+    --muted: #9AA3AE;
+    --rule: #2C323A;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1, h2 {
+  font-family: var(--sans);
+  line-height: 1.1;
+  margin: 0 0 0.6em;
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+a { color: var(--guide-red); }
+:focus-visible { outline: 3px solid var(--guide-red); outline-offset: 3px; }
+
+/* ---------- Cover (the one bold element) ---------- */
+.cover {
+  background: var(--guide-red);
+  color: var(--cover-text);
+  padding: 5rem 1.5rem 3rem;
+}
+
+.cover-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.cover h1 {
+  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  font-weight: 800;
+  font-stretch: 125%;       /* wide, road-sign-like letters */
+  letter-spacing: -0.01em;
+  max-width: 14ch;
+}
+
+.byline {
+  font-family: var(--sans);
+  font-size: 1rem;
+  margin: 1.5rem 0 0;
+  opacity: 0.9;
+}
+
+/* ---------- Layout ---------- */
+main {
+  padding: 0 1.5rem;
+}
+
+section {
+  margin: 4.5rem auto;
+}
+
+/* Text stays in a readable column; charts get more room */
+.prose {
+  max-width: 68ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.lede {
+  font-size: 1.35rem;
+  line-height: 1.55;
+}
+
+figure {
+  max-width: 1000px;
+  margin: 1.75rem auto 0;
+}
+
+.plate {
+  background: var(--plate);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.25rem;
+  overflow-x: auto;          /* wide charts scroll on phones instead of breaking the page */
+}
+
+.vis {
+  min-height: 120px;
+}
+
+.static-chart {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+}
+
+figcaption {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--muted);
+  max-width: 68ch;
+  margin-top: 0.75rem;
+}
+
+.vis-error {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: #5B6470;
+}
+
+footer {
+  border-top: 1px solid var(--rule);
+  margin-top: 5rem;
+  padding: 2.5rem 1.5rem 4rem;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+footer h2 {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  body { font-size: 1.05rem; }
+  .cover { padding: 3.5rem 1.25rem 2.25rem; }
+  main { padding: 0 1rem; }
+  section { margin: 3rem auto; }
+  .plate { padding: 0.75rem; }
+}
