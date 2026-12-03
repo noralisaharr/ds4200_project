@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +9,9 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 
@@ -17,6 +20,7 @@
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0"></script>
 </head>
+
 <body>
 
   <header class="cover">
@@ -31,7 +35,18 @@
     <section class="prose">
       <h2>Introduction</h2>
       <p class="lede">
-        Our topic investigates patterns in current Michelin starred restaurants in the United States. The Michelin Guide was initially created by Michelin, a tire company, to encourage customers to travel more. Originally given out for free, the Michelin Guide included maps, how to change a tire, gas station locations, and suggestions on places to stay and eat. It then transitioned to a sold book where the restaurant section began to take popularity. With this book, the star system was established, and remains today the most prestigious restaurant-ranking system in the world with global coverage of over 30,000 establishments historically. We’re interested in this topic because we want to learn about the financial accessibility of Michelin Restaurants, and whether or not a higher price tier can “buy” a Michelin star. We’re also interested in how the locations of the restaurants affect their chance to be considered for Michelin recognition, and how that ties into the accessibility of them. It is worth noting Michelin does not review restaurants nationwide in the United States, and instead focuses on major cities, which will affect our data. Since the Michelin Guide started out extremely accessible, given out for free, we’re interested how prestige has changed that accessibility, if at all. 
+        Our topic investigates patterns in current Michelin starred restaurants in the United States. The Michelin Guide
+        was initially created by Michelin, a tire company, to encourage customers to travel more. Originally given out
+        for free, the Michelin Guide included maps, how to change a tire, gas station locations, and suggestions on
+        places to stay and eat. It then transitioned to a sold book where the restaurant section began to take
+        popularity. With this book, the star system was established, and remains today the most prestigious
+        restaurant-ranking system in the world with global coverage of over 30,000 establishments historically. We’re
+        interested in this topic because we want to learn about the financial accessibility of Michelin Restaurants, and
+        whether or not a higher price tier can “buy” a Michelin star. We’re also interested in how the locations of the
+        restaurants affect their chance to be considered for Michelin recognition, and how that ties into the
+        accessibility of them. It is worth noting Michelin does not review restaurants nationwide in the United States,
+        and instead focuses on major cities, which will affect our data. Since the Michelin Guide started out extremely
+        accessible, given out for free, we’re interested how prestige has changed that accessibility, if at all.
       </p>
       <p>
         Michelin only reviews a handful of US regions, so the map reflects where
@@ -42,34 +57,54 @@
     <section class="prose">
       <h2>Introduction to the Data</h2>
       <p class="lede">
-        Our data was found on Kaggle and was created by Jerry Ng who created a scraper for the Michelin Guide. He explains his process for building the scraper in depth in this article. It collects data on restaurants from the MICHELIN Restaurants guide, including ones that hold one Michelin Star, two stars, three stars, awarded a bib gourmand, and other restaurants selected by Michelin. The data includes 19.7k restaurants, so we plan to clean the data and reduce our scope by focusing on North America or US-based restaurants depending on the size of this subset of data, and its higher relevance to us and our location in the US. 
+        Our data was found on Kaggle and was created by Jerry Ng who created a scraper for the Michelin Guide. He
+        explains his process for building the scraper in depth in this article. It collects data on restaurants from the
+        MICHELIN Restaurants guide, including ones that hold one Michelin Star, two stars, three stars, awarded a bib
+        gourmand, and other restaurants selected by Michelin. The data includes 19.7k restaurants, so we plan to clean
+        the data and reduce our scope by focusing on North America or US-based restaurants depending on the size of this
+        subset of data, and its higher relevance to us and our location in the US.
 
       <p>
       <p>Our data includes:</p>
-        <ul class="data-list">
-          <li><strong>Name:</strong> A categorical value used to label restaurants when we call them out individually (e.g., the restaurant closest to Northeastern with the most stars).</li>
-          <li><strong>Address:</strong> A categorical value containing each restaurant's street address, city, state, and country.</li>
-          <li><strong>City:</strong> The city the restaurant is in, cleaned from the Location field.</li>
-          <li><strong>State:</strong> The state the restaurant is in, cleaned from the Location field.</li>
-          <li><strong>Country:</strong> The country the restaurant is in, cleaned from the Location field.</li>
-          <li><strong>Location:</strong> The city, state (if applicable), and country the restaurant is in.</li>
-          <li><strong>Price:</strong> The restaurant's price range ($ to $$$$), which we converted to a numeric price tier from 1 to 4.</li>
-          <li><strong>Cuisine:</strong> A categorical value for the type of cuisine served (e.g., Creative, French Contemporary).</li>
-          <li><strong>Longitude, Latitude:</strong> Numerical values stored as two columns but counted as one feature because they work together. They correspond to the Address, City, State, and Country fields.</li>
-          <li><strong>Star Count:</strong> A numerical value for the number of Michelin stars the restaurant has, cleaned from the Award field.</li>
-          <li><strong>Bib Gourmand:</strong> A categorical value (1 = yes, 0 = no) for whether the restaurant received a Bib Gourmand, which recognizes affordable, high-quality cooking. Cleaned from the Award field.</li>
-          <li><strong>Green Star:</strong> A categorical value (1 = yes, 0 = no) for whether the restaurant received a MICHELIN Green Star for sustainable practices.</li>
-          <li><strong>Facilities and Services:</strong> A categorical list of the facilities and services each restaurant offers (e.g., pets allowed, air conditioning, wine list, garden).</li>
-        </ul>
+      <ul class="data-list">
+        <li><strong>Name:</strong> A categorical value used to label restaurants when we call them out individually
+          (e.g., the restaurant closest to Northeastern with the most stars).</li>
+        <li><strong>Address:</strong> A categorical value containing each restaurant's street address, city, state, and
+          country.</li>
+        <li><strong>City:</strong> The city the restaurant is in, cleaned from the Location field.</li>
+        <li><strong>State:</strong> The state the restaurant is in, cleaned from the Location field.</li>
+        <li><strong>Country:</strong> The country the restaurant is in, cleaned from the Location field.</li>
+        <li><strong>Location:</strong> The city, state (if applicable), and country the restaurant is in.</li>
+        <li><strong>Price:</strong> The restaurant's price range ($ to $$$$), which we converted to a numeric price tier
+          from 1 to 4.</li>
+        <li><strong>Cuisine:</strong> A categorical value for the type of cuisine served (e.g., Creative, French
+          Contemporary).</li>
+        <li><strong>Longitude, Latitude:</strong> Numerical values stored as two columns but counted as one feature
+          because they work together. They correspond to the Address, City, State, and Country fields.</li>
+        <li><strong>Star Count:</strong> A numerical value for the number of Michelin stars the restaurant has, cleaned
+          from the Award field.</li>
+        <li><strong>Bib Gourmand:</strong> A categorical value (1 = yes, 0 = no) for whether the restaurant received a
+          Bib Gourmand, which recognizes affordable, high-quality cooking. Cleaned from the Award field.</li>
+        <li><strong>Green Star:</strong> A categorical value (1 = yes, 0 = no) for whether the restaurant received a
+          MICHELIN Green Star for sustainable practices.</li>
+        <li><strong>Facilities and Services:</strong> A categorical list of the facilities and services each restaurant
+          offers (e.g., pets allowed, air conditioning, wine list, garden).</li>
+      </ul>
     </section>
 
     <section>
       <div class="prose">
         <h2>Where are the stars?</h2>
-        <p>From this interactive map, we can see that Michelin star restaurants are concentrated in a few metropolitan areas, like New York City, Los Angeles, San Francisco, Miami, and Washington, DC. When filtering to 3 star restaurants, this pattern becomes even clearer: only 16 restaurants are left, with most being in New York City, California, and Chicago. The most common cuisine is Contemporary/Creative, and Japanese restaurants are common at 1 star but rare at the top.</p>
+        <p>From this interactive map, we can see that Michelin star restaurants are concentrated in a few metropolitan
+          areas, like New York City, Los Angeles, San Francisco, Miami, and Washington, DC. When filtering to 3 star
+          restaurants, this pattern becomes even clearer: only 16 restaurants are left, with most being in New York
+          City, California, and Chicago. The most common cuisine is Contemporary/Creative, and Japanese restaurants are
+          common at 1 star but rare at the top.</p>
       </div>
       <figure>
-        <div class="plate"><div id="vis-map" class="vis"></div></div>
+        <div class="plate">
+          <div id="vis-map" class="vis"></div>
+        </div>
         <figcaption>
           Each dot is a starred restaurant. Color shows cuisine group and size shows
           star count. Use the buttons to filter by stars, click the legend to isolate a
@@ -81,18 +116,23 @@
     <section>
       <div class="prose">
         <h2>Which states have the most stars?</h2>
-        <p>The states with the most Michelin starred restaurants are California and New York, which have around 70 and 80
-          restaurants, respectively. This could be because California has many major cities, such as the San Francisco and Los Angeles
-          metropolitan areas, which means they have more restaurants overall. This is the same case for New York: Manhattan is so densely
-          populated, and they have so many restaurants overall, so it makes sense that they have so many Michelin-starred restaurants. However,
-          because Michelin only inspects certain regions, a lot of restaurants are not covered. For example, Michelin covers the entire state of California,
+        <p>The states with the most Michelin starred restaurants are California and New York, which have around 70 and
+          80
+          restaurants, respectively. This could be because California has many major cities, such as the San Francisco
+          and Los Angeles
+          metropolitan areas, which means they have more restaurants overall. This is the same case for New York:
+          Manhattan is so densely
+          populated, and they have so many restaurants overall, so it makes sense that they have so many
+          Michelin-starred restaurants. However,
+          because Michelin only inspects certain regions, a lot of restaurants are not covered. For example, Michelin
+          covers the entire state of California,
           but in New York, it only focuses on New York City.
         </p>
       </div>
       <figure>
         <div class="plate">
           <img class="static-chart" src="charts/states.png"
-               alt="Bar chart of the number of Michelin-starred restaurants in each US state, sorted from most to fewest.">
+            alt="Bar chart of the number of Michelin-starred restaurants in each US state, sorted from most to fewest.">
         </div>
         <figcaption>Number of Michelin-starred restaurants in each state.</figcaption>
       </figure>
@@ -101,10 +141,16 @@
     <section>
       <div class="prose">
         <h2>Can price buy a star?</h2>
-        <p>Most restaurants that have received a Bib Gourmand have a price tier of 2, with a few restaurants in tiers 1 and 3 and none in tier 4. It’s interesting that more restaurants with a price tier of 2 received a Bib than restaurants with a price tier of 1, since it is supposed to be a recognition of affordable restaurants. As the price tier increases, the amount of stars seems to increase as well, and higher star counts appear only at the highest price tiers.</p>
+        <p>Most restaurants that have received a Bib Gourmand have a price tier of 2, with a few restaurants in tiers 1
+          and 3 and none in tier 4. It’s interesting that more restaurants with a price tier of 2 received a Bib than
+          restaurants with a price tier of 1, since it is supposed to be a recognition of affordable restaurants. As the
+          price tier increases, the amount of stars seems to increase as well, and higher star counts appear only at the
+          highest price tiers.</p>
       </div>
       <figure>
-        <div class="plate"><div id="vis-price" class="vis"></div></div>
+        <div class="plate">
+          <div id="vis-price" class="vis"></div>
+        </div>
         <figcaption>
           Number of restaurants at each price tier (1 = $ to 4 = $$$$) for each award.
           Darker squares mean more restaurants.
@@ -115,55 +161,72 @@
     <section>
       <div class="prose">
         <h2>Which words are most commonly used in restaurant descriptions?</h2>
-        <p>interpretation will go here.
+        <p>As seen in the word cloud, the largest words, like 'room' 'kitchen' 'bar' tend to focus on the setting, more
+          often than the food. The main outlier is 'sauce' which appears largest and centralized. Sauce makes sense as a
+          commonly appearing word, as it is found across nearly every cuisine and style of food. It is interesting to
+          see the food items that do populate, like 'pork' 'chicken' 'cream' and 'rice' which are also commonly found
+          across cuisines. Ultimately, the wordcloud suggests that the Michelin Guide focuses on the setting and
+          experience of the restaurant, just as much as the food itself.
         </p>
       </div>
       <figure>
         <div class="plate">
           <img class="static-chart" src="charts/wordcloud.png"
-               alt="Word cloud of the most frequently appearing words in restaurant descriptions, with the largest words being the most common.">
+            alt="Word cloud of the most frequently appearing words in restaurant descriptions, with the largest words being the most common.">
         </div>
-        <figcaption>Word cloud of the most frequently appearing words in restaurant descriptions, with the largest words being the most common.</figcaption>
+        <figcaption>Word cloud of the most frequently appearing words in restaurant descriptions, with the largest words
+          being the most common.</figcaption>
       </figure>
     </section>
 
     <section>
       <div class="prose">
         <h2>Which cuisines have the most Michelin stars?</h2>
-        <p>Interpretation will go here.</p>
+        <p>This chart shows that contemporary cuisine is the leading cuisine in Michelin Starred restaurants by a
+          significant amount (88 restaurants) with Japanese cuisine in second place nearly halfway behind Contemporary
+          cuisine, with 48 starred restaurants across 3 tiers. Third place and beyond all fall much closer together
+          ranging from 17-3 restaurants. The least likely cuisine to be Michelin starred based on the data is tied
+          between Middle Eastern and Vegetarian. Further research could be done investigating the number of total
+          restaurants of this genre across the US to better understand the percentage of restaurants within cuisine
+          groups that are starred. \n This chart also highlights the trend that more popular cuisines are more likely to
+          have a 3-starred restaurant, as none of the bottom 5 cuisines have any 2 or 3 starred restaurants. An outlying
+          cuisine in this trend is Mexican, which both fall near the middle of the ranking, but have a 3 starred
+          restaurant. These 3-starred restaurants break boundaries in traditional Michelin rankings and should be of
+          particular note!</p>
       </div>
       <figure>
         <div class="plate">
-          <div id="vis-cuisine" class="vis"
-              role="img" aria-label="Bar chart of the number of Michelin stars for each cuisine."></div>
+          <div id="vis-cuisine" class="vis" role="img"
+            aria-label="Bar chart of the number of Michelin stars for each cuisine."></div>
         </div>
-        <figcaption>Bar chart of the number of Michelin stars for each cuisine, sorted by most to least stars.</figcaption>
+        <figcaption>Bar chart of the number of Michelin stars for each cuisine, sorted by most to least stars.
+        </figcaption>
       </figure>
     </section>
 
   </main>
 
   <footer class="prose">
-  <h2>References</h2>
-  <ul class="ref-list">
-    <li>
-      Vinh Hoa, N., &amp; May, I. (2021). A reflection on the story, current positioning,
-      offerings and the darker side of the luxury gastronomy book, the Michelin Guide.
-      <em>Research in Hospitality Management, 11</em>(1), 59–65.
-      <a href="https://doi.org/10.1080/22243534.2020.1867386">https://doi.org/10.1080/22243534.2020.1867386</a>
-    </li>
-    <li>
-      Kiatkawsin, K., &amp; Han, H. (2019). What drives customers’ willingness to pay price
-      premiums for luxury gastronomic experiences at Michelin-starred restaurants?
-      <em>International Journal of Hospitality Management, 82</em>, 209–219.
-      <a href="https://doi.org/10.1016/j.ijhm.2019.04.024">https://doi.org/10.1016/j.ijhm.2019.04.024</a>
-    </li>
-  </ul>
-  <p>
-    Note: There are limited reference papers available about Michelin stars in the
-    United States specifically because of their limited scope nationwide. We focused
-    on choosing papers that reflected ideas about Michelin restaurants and accessibility.
-  </p>
+    <h2>References</h2>
+    <ul class="ref-list">
+      <li>
+        Vinh Hoa, N., &amp; May, I. (2021). A reflection on the story, current positioning,
+        offerings and the darker side of the luxury gastronomy book, the Michelin Guide.
+        <em>Research in Hospitality Management, 11</em>(1), 59–65.
+        <a href="https://doi.org/10.1080/22243534.2020.1867386">https://doi.org/10.1080/22243534.2020.1867386</a>
+      </li>
+      <li>
+        Kiatkawsin, K., &amp; Han, H. (2019). What drives customers’ willingness to pay price
+        premiums for luxury gastronomic experiences at Michelin-starred restaurants?
+        <em>International Journal of Hospitality Management, 82</em>, 209–219.
+        <a href="https://doi.org/10.1016/j.ijhm.2019.04.024">https://doi.org/10.1016/j.ijhm.2019.04.024</a>
+      </li>
+    </ul>
+    <p>
+      Note: There are limited reference papers available about Michelin stars in the
+      United States specifically because of their limited scope nationwide. We focused
+      on choosing papers that reflected ideas about Michelin restaurants and accessibility.
+    </p>
   </footer>
 
   <script>
@@ -185,4 +248,5 @@
     }
   </script>
 </body>
+
 </html>
