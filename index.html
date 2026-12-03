@@ -60,11 +60,10 @@
         Our data was found on Kaggle and was created by Jerry Ng who created a scraper for the Michelin Guide. He
         explains his process for building the scraper in depth in this article. It collects data on restaurants from the
         MICHELIN Restaurants guide, including ones that hold one Michelin Star, two stars, three stars, awarded a bib
-        gourmand, and other restaurants selected by Michelin. The data includes 19.7k restaurants, so we plan to clean
-        the data and reduce our scope by focusing on North America or US-based restaurants depending on the size of this
-        subset of data, and its higher relevance to us and our location in the US.
-
+        gourmand, and other restaurants selected by Michelin. The data includes 19.7k restaurants, so we cleaned
+        the data and reduced our scope by focusing on US-based restaurants. We chose this because they are most relevant to our location and the data was about the right size (1847 US-based restaurants, which was confirmed as a valid subset).
       <p>
+
       <p>Our data includes:</p>
       <ul class="data-list">
         <li><strong>Name:</strong> A categorical value used to label restaurants when we call them out individually
@@ -88,7 +87,8 @@
         <li><strong>Green Star:</strong> A categorical value (1 = yes, 0 = no) for whether the restaurant received a
           MICHELIN Green Star for sustainable practices.</li>
         <li><strong>Facilities and Services:</strong> A categorical list of the facilities and services each restaurant
-          offers (e.g., pets allowed, air conditioning, wine list, garden).</li>
+          offers (e.g., pets allowed, air conditioning, wine list, garden).</li> 
+        <li><strong>Description:</strong> A textual description of the restaurant.</li>
       </ul>
     </section>
 
@@ -117,8 +117,7 @@
       <div class="prose">
         <h2>Which states have the most stars?</h2>
         <p>The states with the most Michelin starred restaurants are California and New York, which have around 70 and
-          80
-          restaurants, respectively. This could be because California has many major cities, such as the San Francisco
+          80 restaurants, respectively. This could be because California has many major cities, such as the San Francisco
           and Los Angeles
           metropolitan areas, which means they have more restaurants overall. This is the same case for New York:
           Manhattan is so densely
@@ -182,17 +181,23 @@
     <section>
       <div class="prose">
         <h2>Which cuisines have the most Michelin stars?</h2>
-        <p>This chart shows that contemporary cuisine is the leading cuisine in Michelin Starred restaurants by a
+        <p>This exploratory word cloud shows that contemporary cuisine is the leading cuisine in Michelin Starred restaurants by a
           significant amount (88 restaurants) with Japanese cuisine in second place nearly halfway behind Contemporary
           cuisine, with 48 starred restaurants across 3 tiers. Third place and beyond all fall much closer together
           ranging from 17-3 restaurants. The least likely cuisine to be Michelin starred based on the data is tied
           between Middle Eastern and Vegetarian. Further research could be done investigating the number of total
           restaurants of this genre across the US to better understand the percentage of restaurants within cuisine
-          groups that are starred. \n This chart also highlights the trend that more popular cuisines are more likely to
+          groups that are starred.
+          
+          This chart also highlights the trend that more popular cuisines are more likely to
           have a 3-starred restaurant, as none of the bottom 5 cuisines have any 2 or 3 starred restaurants. An outlying
           cuisine in this trend is Mexican, which both fall near the middle of the ranking, but have a 3 starred
           restaurant. These 3-starred restaurants break boundaries in traditional Michelin rankings and should be of
-          particular note!</p>
+          particular note!
+
+          Note: We chose a word cloud because we aren't looking for quantitative data here, but something that is quickly readable by a general audience to understand the most common cuisines in Michelin starred restaurants. A bar chart would be more appropriate for a quantitative analysis of the data, but we wanted to focus on the qualitative aspect of the data here.
+        
+        </p>
       </div>
       <figure>
         <div class="plate">
@@ -202,6 +207,24 @@
         <figcaption>Bar chart of the number of Michelin stars for each cuisine, sorted by most to least stars.
         </figcaption>
       </figure>
+    </section>
+
+    <section class="prose">
+      <h2>Conclusion</h2>
+      <p class="lede">
+        In conclusion, while we cannot draw causation from our charts, there are certainly many factors that may play a role in a restaurant gaining Michelin recognition.
+        An aspiring Michelin chef can use our data to understand what cuisine types, descriptions, and locations may gain them a Michelin star. 
+        From our charts we can learn that Michelin starred restaurants are concentrated in a few metropolitan areas, like New York City, Los Angeles, San Francisco, Miami, and Washington, DC. 
+        The states with the most Michelin starred restaurants are California and New York. Most restaurants that have received a Bib Gourmand have a price tier of 2, with a few restaurants in tiers 1 and 3 and none in tier 4. 
+        As the price tier increases, the amount of stars seems to increase as well, and higher star counts appear only at the highest price tiers. 
+        The most common cuisine is Contemporary/Creative, and Japanese restaurants are common at 1 star but rare at the top.
+
+        We learned a lot from this project so far and are looking forward to receiving feedback to continue improving our site.
+      </p>
+      <p>
+        Michelin only reviews a handful of US regions, so the map reflects where
+        inspectors go as much as where great food is.
+      </p>
     </section>
 
   </main>
