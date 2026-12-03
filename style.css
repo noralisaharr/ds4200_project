@@ -160,3 +160,18 @@ footer h2 {
   section { margin: 3rem auto; }
   .plate { padding: 0.75rem; }
 }
+
+.ref-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ref-list li {
+  padding-left: 2em;
+  text-indent: -2em;      /* hanging indent, like APA style */
+  margin-bottom: 0.9rem;
+}
+
+.ref-list a {
+  word-break: break-all;  /* long DOI links wrap instead of overflowing on phones */
+}
