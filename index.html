@@ -130,8 +130,7 @@
       </div>
       <figure>
         <div class="plate">
-          <img class="static-chart" src="charts/states.png"
-            alt="Bar chart of the number of Michelin-starred restaurants in each US state, sorted from most to fewest.">
+          <div id="vis-states"></div>
         </div>
         <figcaption>Number of Michelin-starred restaurants in each state.</figcaption>
       </figure>
@@ -254,7 +253,8 @@
     const charts = {
       "#vis-map": "charts/map.json",
       "#vis-price": "charts/price.json",
-      "#vis-cuisine": "charts/starsbycuisine.json"
+      "#vis-cuisine": "charts/starsbycuisine.json",
+      "#vis-states": "charts/states.json"
     };
 
     for (const [target, spec] of Object.entries(charts)) {
