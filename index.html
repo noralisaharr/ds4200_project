@@ -159,21 +159,36 @@
     <section>
       <div class="prose">
         <h2>Which words are most commonly used in restaurant descriptions?</h2>
-        <p>As seen in the word cloud, the largest words, like 'room' 'kitchen' 'bar' tend to focus on the setting, more
-          often than the food. The main outlier is 'sauce' which appears largest and centralized. Sauce makes sense as a
-          commonly appearing word, as it is found across nearly every cuisine and style of food. It is interesting to
-          see the food items that do populate, like 'pork' 'chicken' 'cream' and 'rice' which are also commonly found
-          across cuisines. Ultimately, the wordcloud suggests that the Michelin Guide focuses on the setting and
-          experience of the restaurant, just as much as the food itself.
+        <p>To compare how Michelin describes different restaurants, we split the word clouds for starred restaurants
+          by star level and by the same cuisine groups used in the map. Some words stay consistent across the
+          groups: 'tasting', 'cooking', 'team' and 'ingredients' appear almost everywhere, which reflects how common
+          tasting menus are at starred restaurants. Across star levels, 1-star descriptions focus on the format of
+          the meal, like 'counter' and 'tasting'. At 2 stars, 'service' and 'team' become the largest words, and at
+          3 stars, words like 'technique', 'mastery' and 'farm' appear, pointing to craft and sourcing.
+        </p>
+        <p>The cuisine groups show bigger differences. Japanese restaurants are described with 'omakase', 'nigiri' and
+          'counter', Latin American restaurants with 'corn', 'tortilla' and 'mole', and Korean restaurants with
+          'kimchi' and 'banchan', so these descriptions focus on specific dishes and ingredients. French and
+          Contemporary / Creative restaurants are described with more general words like 'classic', 'elegant',
+          'experience' and 'service', which focus on the dining experience instead. Some groups are small (only 16
+          three-star restaurants and 7 in "Other"), which allows a single description to have a large effect.
         </p>
       </div>
       <figure>
         <div class="plate">
-          <img class="static-chart" src="charts/wordcloud.png"
-            alt="Word cloud of the most frequently appearing words in restaurant descriptions, with the largest words being the most common.">
+          <img class="static-chart" src="charts/wordcloud_stars.png"
+            alt="Three word clouds of starred restaurant descriptions, one each for 1-star, 2-star and 3-star restaurants.">
         </div>
-        <figcaption>Word cloud of the most frequently appearing words in restaurant descriptions, with the largest words
-          being the most common.</figcaption>
+        <figcaption>Most common words in starred restaurant descriptions, split by star level. Larger words appear
+          more often. n is the number of restaurants in each group.</figcaption>
+      </figure>
+      <figure>
+        <div class="plate">
+          <img class="static-chart" src="charts/wordcloud_cuisine.png"
+            alt="Nine word clouds of starred restaurant descriptions, one for each cuisine group used in the map.">
+        </div>
+        <figcaption>Most common words in starred restaurant descriptions, split by the same cuisine groups as the
+          map. Larger words appear more often. n is the number of restaurants in each group.</figcaption>
       </figure>
     </section>
 
