@@ -4,25 +4,49 @@
   --cover-text: #FFFFFF;
   --page: #F6F7F9;           /* cool off-white page */
   --ink: #1D2229;            /* body text */
-  --muted: #5B6470;          /* captions */
+  --muted: #474F5A;          /* captions: 8:1 on the page */
+  --link: #A6192E;
   --rule: #D9DDE3;
   --plate: #FFFFFF;          /* charts always sit on white so Altair colors look right */
 
+  /* Two families, each with one job:
+     Archivo (a wide grotesque) for everything you scan: headings, nav, captions, controls, and all chart text;
+     Source Serif 4 only for the paragraphs you read. */
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  /* Type scale: five sizes, each a clear step from the next. Charts use the same steps in px
+     (16px titles, 13px axis/legend titles, 12px labels; set in index.html and the notebooks). */
+  --fs-display: clamp(2.6rem, 7vw, 5.25rem);  /* page title only */
+  --fs-h2: 1.75rem;                           /* section headings */
+  --fs-lede: 1.25rem;                         /* opening paragraph of a section */
+  --fs-body: 1.125rem;                        /* reading text */
+  --fs-ui: 0.875rem;                          /* captions, nav, controls, references */
 
   color-scheme: light;
 }
 
+/* Dark colors: follow the system setting unless the toggle picked light,
+   or use them whenever the toggle picked dark (the choice is saved in localStorage). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --guide-red: #8E1426;
     --page: #15181D;
     --ink: #E6E8EB;
-    --muted: #9AA3AE;
+    --muted: #BAC2CC;        /* captions: 10:1 on the page */
+    --link: #FF8A98;         /* the cover red is too dark to read on this background */
     --rule: #2C323A;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --guide-red: #8E1426;
+  --page: #15181D;
+  --ink: #E6E8EB;
+  --muted: #BAC2CC;        /* captions: 10:1 on the page */
+  --link: #FF8A98;         /* the cover red is too dark to read on this background */
+  --rule: #2C323A;
+  color-scheme: dark;
 }
 
 /* ---------- Base ---------- */
@@ -33,24 +57,33 @@ body {
   background: var(--page);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 1.125rem;
+  font-size: var(--fs-body);
   line-height: 1.65;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2 {
   font-family: var(--sans);
   line-height: 1.1;
   margin: 0 0 0.6em;
+  text-wrap: balance;        /* no one-word last lines on headings */
 }
 
 h2 {
-  font-size: 1.6rem;
+  font-size: var(--fs-h2);
   font-weight: 700;
-  font-stretch: 112%;
+  font-stretch: 112%;        /* echoes the wide cover title at a quieter size */
+  letter-spacing: -0.005em;
 }
 
-a { color: var(--guide-red); }
-:focus-visible { outline: 3px solid var(--guide-red); outline-offset: 3px; }
+p { text-wrap: pretty; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 
 /* ---------- Cover (the one bold element) ---------- */
 .cover {
@@ -65,7 +98,7 @@ a { color: var(--guide-red); }
 }
 
 .cover h1 {
-  font-size: clamp(2.6rem, 7vw, 5.25rem);
+  font-size: var(--fs-display);
   font-weight: 800;
   font-stretch: 125%;       /* wide, road-sign-like letters */
   letter-spacing: -0.01em;
@@ -74,10 +107,80 @@ a { color: var(--guide-red); }
 
 .byline {
   font-family: var(--sans);
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  font-weight: 500;
   margin: 1.5rem 0 0;
-  opacity: 0.9;
 }
+
+/* ---------- Section nav ---------- */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.site-nav ul {
+  position: relative;        /* so link.offsetLeft is measured from the list */
+  display: flex;
+  flex: 1;
+  min-width: 0;              /* lets the list shrink and scroll beside the toggle */
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;          /* on phones the links scroll sideways instead of wrapping */
+  scrollbar-width: none;
+}
+.site-nav ul::-webkit-scrollbar { display: none; }
+
+.site-nav a {
+  display: block;
+  padding: 0.85rem 0.65rem 0.7rem;
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 3px solid transparent;
+}
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--link);
+}
+.site-nav a:focus-visible { outline-offset: -3px; }
+
+/* Light / dark toggle at the right end of the nav */
+.theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: var(--muted); }
+.theme-toggle svg { width: 1em; height: 1em; }
 
 /* ---------- Layout ---------- */
 main {
@@ -85,23 +188,24 @@ main {
 }
 
 section {
-  margin: 4.5rem auto;
+  margin: 3.75rem auto;
+  scroll-margin-top: 4rem;   /* so a nav jump doesn't hide the heading under the sticky bar */
 }
 
-/* Text stays in a readable column; charts get more room */
+/* Text stays in a readable column (about 80-90 characters a line); charts get more room */
 .prose {
-  max-width: 68ch;
+  max-width: 48rem;
   margin-left: auto;
   margin-right: auto;
 }
 
 .lede {
-  font-size: 1.35rem;
+  font-size: var(--fs-lede);
   line-height: 1.55;
 }
 
 figure {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 1.75rem auto 0;
 }
 
@@ -111,6 +215,7 @@ figure {
   border-radius: 6px;
   padding: 1.25rem;
   overflow-x: auto;          /* wide charts scroll on phones instead of breaking the page */
+  color: #1D2229;            /* chart controls stay dark on the white plate, even in dark mode */
 }
 
 .vis {
@@ -120,45 +225,45 @@ figure {
 .static-chart {
   display: block;
   width: 100%;
-  max-width: 900px;
-  height: auto;
+  height: auto;              /* full plate width, so the type baked into the images shows at the same size as the other charts */
 }
 
 figcaption {
   font-family: var(--sans);
-  font-size: 0.92rem;
+  font-size: var(--fs-ui);
   line-height: 1.5;
   color: var(--muted);
-  max-width: 68ch;
+  max-width: 48rem;
   margin-top: 0.75rem;
 }
 
 .vis-error {
   font-family: var(--sans);
-  font-size: 0.95rem;
-  color: #5B6470;
+  font-size: var(--fs-ui);
+  color: #474F5A;
 }
 
 footer {
   border-top: 1px solid var(--rule);
   margin-top: 5rem;
   padding: 2.5rem 1.5rem 4rem;
-  font-size: 1rem;
+  font-family: var(--sans);  /* references are secondary text, set like the captions */
+  font-size: var(--fs-ui);
+  line-height: 1.5;
   color: var(--muted);
 }
 
-footer h2 {
-  font-size: 1.15rem;
-  color: var(--ink);
-}
+footer h2 { color: var(--ink); }   /* same size as every other section heading */
 
 /* ---------- Small screens ---------- */
 @media (max-width: 600px) {
-  body { font-size: 1.05rem; }
+  :root { --fs-body: 1.0625rem; --fs-lede: 1.1875rem; --fs-h2: 1.5rem; }
   .cover { padding: 3.5rem 1.25rem 2.25rem; }
   main { padding: 0 1rem; }
   section { margin: 3rem auto; }
   .plate { padding: 0.75rem; }
+  .nav-inner { padding: 0 0.5rem; }
+  .theme-label { display: none; }   /* icon only on phones */
 }
 
 .ref-list {
@@ -174,4 +279,63 @@ footer h2 {
 
 .ref-list a {
   word-break: break-all;  /* long DOI links wrap instead of overflowing on phones */
+}
+
+.sankey {
+  display: block;
+  width: 100%;
+  min-width: 700px;          /* keeps the flows readable; the plate scrolls on phones */
+  height: 620px;
+  border: 0;
+}
+
+/* Chart tooltips use the chart type */
+#vg-tooltip-element {
+  font-family: var(--sans);
+  font-size: 13px;
+}
+#vg-tooltip-element td.key { font-weight: 600; }
+
+/* ---------- Chart controls (the map's star filter) ---------- */
+/* Vega draws the radio buttons as plain inputs; restyle them as a segmented control
+   with clear selected / hover / focus states. The inputs stay in the page for keyboard use. */
+.vega-bindings {
+  font-family: var(--sans);
+  font-size: var(--fs-ui);
+  margin-top: 0.75rem;
+}
+.vega-bind { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; }
+.vega-bind-name { font-weight: 600; }
+.vega-bind-radio { display: inline-flex; }
+.vega-bind-radio input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.vega-bind-radio label {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #8A929C;
+  margin-left: -1px;
+  background: #FFFFFF;
+  color: #1D2229;
+  cursor: pointer;
+  user-select: none;
+}
+.vega-bind-radio label { letter-spacing: 0.08em; }   /* a little air between the ★ icons */
+.vega-bind-radio label:first-of-type { border-radius: 6px 0 0 6px; margin-left: 0; }
+.vega-bind-radio label:last-of-type { border-radius: 0 6px 6px 0; }
+.vega-bind-radio label:hover { background: #EEF0F3; }
+/* Vega puts each input inside its label (<label><input> ★★</label>), so style the label
+   that contains the checked / focused input. (An "input + label" selector never matches.) */
+.vega-bind-radio label:has(input:checked) {
+  background: #1D2229;
+  border-color: #1D2229;
+  color: #FFFFFF;
+  position: relative;        /* keeps its dark border on top of the neighbours' */
+}
+.vega-bind-radio label:has(input:focus-visible) {
+  outline: 3px solid #A6192E;
+  outline-offset: 2px;
+  position: relative;
 }

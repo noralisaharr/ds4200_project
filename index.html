@@ -15,6 +15,14 @@
 
   <link rel="stylesheet" href="style.css">
 
+  <!-- Apply a saved light/dark choice before the page paints, so it doesn't flash -->
+  <script>
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+
   <!-- Vega libraries: these render the charts Altair exports as JSON -->
   <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0"></script>
   <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0"></script>
@@ -30,9 +38,30 @@
     </div>
   </header>
 
+  <nav class="site-nav" aria-label="Sections">
+    <div class="nav-inner">
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#data">Data</a></li>
+      <li><a href="#map">Map</a></li>
+      <li><a href="#states">States</a></li>
+      <li><a href="#price">Price</a></li>
+      <li><a href="#words">Descriptions</a></li>
+      <li><a href="#cuisines">Cuisines</a></li>
+      <li><a href="#conclusion">Conclusion</a></li>
+      <li><a href="#references">References</a></li>
+    </ul>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <span class="theme-label">Dark mode</span>
+    </button>
+    </div>
+  </nav>
+
   <main>
 
-    <section class="prose">
+    <section id="intro" class="prose">
       <h2>Introduction</h2>
       <p class="lede">
         Our topic investigates patterns in current Michelin starred restaurants in the United States. The Michelin Guide
@@ -54,11 +83,11 @@
       </p>
     </section>
 
-    <section class="prose">
+    <section id="data" class="prose">
       <h2>Introduction to the Data</h2>
       <p class="lede">
         Our data was found on Kaggle and was created by Jerry Ng who created a scraper for the Michelin Guide. He
-        explains his process for building the scraper in depth in this article. It collects data on restaurants from the
+        explains his process for building the scraper in depth in <a href="https://jerrynsh.com/how-i-scraped-michelin-guide-using-golang/">this article</a>. It collects data on restaurants from the
         MICHELIN Restaurants guide, including ones that hold one Michelin Star, two stars, three stars, awarded a bib
         gourmand, and other restaurants selected by Michelin. The data includes 19.7k restaurants, so we cleaned
         the data and reduced our scope by focusing on US-based restaurants. We chose this because they are most relevant to our location and the data was about the right size (1847 US-based restaurants, which was confirmed as a valid subset).
@@ -92,7 +121,7 @@
       </ul>
     </section>
 
-    <section>
+    <section id="map">
       <div class="prose">
         <h2>Where are the stars?</h2>
         <p>From this interactive map, we can see that Michelin star restaurants are concentrated in a few metropolitan
@@ -106,18 +135,18 @@
           <div id="vis-map" class="vis"></div>
         </div>
         <figcaption>
-          Each dot is a starred restaurant. Color shows cuisine group and size shows
-          star count. Use the buttons to filter by stars, click the legend to isolate a
-          cuisine, and hover over a dot for details.
+          Each dot is a starred restaurant, colored by cuisine group. Use the buttons to
+          filter by stars, click the legend to isolate a cuisine, and hover over a dot for
+          details. Scroll to zoom, drag to pan, and double-click to reset the map.
         </figcaption>
       </figure>
     </section>
 
-    <section>
+    <section id="states">
       <div class="prose">
         <h2>Which states have the most stars?</h2>
-        <p>The states with the most Michelin starred restaurants are California and New York, which have around 70 and
-          80 restaurants, respectively. This could be because California has many major cities, such as the San Francisco
+        <p>The states with the most Michelin starred restaurants are California and New York, which have 83 and
+          71 starred restaurants, respectively. This could be because California has many major cities, such as the San Francisco
           and Los Angeles
           metropolitan areas, which means they have more restaurants overall. This is the same case for New York:
           Manhattan is so densely
@@ -132,39 +161,58 @@
         <div class="plate">
           <div id="vis-states"></div>
         </div>
-        <figcaption>Number of Michelin-starred restaurants in each state.</figcaption>
+        <figcaption>Number of Michelin-starred restaurants in each state. Click and drag across the state bars to
+          select states, and the charts below update to show the top 10 cities and the cuisine groups for just those
+          states.</figcaption>
       </figure>
     </section>
 
-    <section>
+    <section id="price">
       <div class="prose">
         <h2>Can price buy a star?</h2>
-        <p>Most restaurants that have received a Bib Gourmand have a price tier of 2, with a few restaurants in tiers 1
-          and 3 and none in tier 4. It’s interesting that more restaurants with a price tier of 2 received a Bib than
-          restaurants with a price tier of 1, since it is supposed to be a recognition of affordable restaurants. As the
-          price tier increases, the amount of stars seems to increase as well, and higher star counts appear only at the
-          highest price tiers.</p>
+        <p>Following each restaurant from its award to its price tier to its cuisine shows that price splits the
+          Michelin Guide into two separate paths. Among starred and Bib Gourmand restaurants, every restaurant at the $ tier and almost every restaurant at the $$
+          tier (345 of 352) received a Bib Gourmand, while every restaurant at the $$$$ tier has at least one star, and
+          all 16 three-star restaurants are in the $$$$ tier. Only 7 starred restaurants are priced at $$. It’s
+          interesting that more restaurants with a price tier of 2 received a Bib than restaurants with a price tier of
+          1, since it is supposed to be a recognition of affordable restaurants.</p>
+        <p>Adding cuisine shows which groups take each path. Most Contemporary / Creative (91 of 128), Japanese (50 of
+          72) and French (20 of 24) restaurants are priced at $$$$, where every restaurant in the chart holds a star. Latin American, Other Asian and
+          Other European restaurants are mostly priced at $ or $$ and are recognized with a Bib Gourmand instead.
+          American restaurants are mostly at $$, but 31 of them are at $$$$ and hold stars. So while we cannot say price buys a star, the cuisines
+          that Michelin stars most often are also the ones served at the highest prices.</p>
       </div>
       <figure>
         <div class="plate">
-          <div id="vis-price" class="vis"></div>
+          <iframe class="sankey" src="charts/sankey.html" title="Sankey diagram of Michelin award, price tier, and cuisine group"
+            loading="lazy"></iframe>
         </div>
         <figcaption>
-          Number of restaurants at each price tier (1 = $ to 4 = $$$$) for each award.
-          Darker squares mean more restaurants.
+          Starred and Bib Gourmand restaurants flowing from award (same colors as the cuisine chart) to price tier
+          ($ to $$$$) to cuisine group (same groups and colors as the map, ordered from lowest to highest average
+          price). Wider bands mean more restaurants. Hover over a
+          band or box to see the count, and drag a box to rearrange it.
         </figcaption>
       </figure>
     </section>
 
-    <section>
+    <section id="words">
       <div class="prose">
         <h2>Which words are most commonly used in restaurant descriptions?</h2>
-        <p>To compare how Michelin describes different restaurants, we split the word clouds for starred restaurants
-          by star level and by the same cuisine groups used in the map. Some words stay consistent across the
-          groups: 'tasting', 'cooking', 'team' and 'ingredients' appear almost everywhere, which reflects how common
-          tasting menus are at starred restaurants. Across star levels, 1-star descriptions focus on the format of
-          the meal, like 'counter' and 'tasting'. At 2 stars, 'service' and 'team' become the largest words, and at
-          3 stars, words like 'technique', 'mastery' and 'farm' appear, pointing to craft and sourcing.
+        <p>To compare how Michelin describes different restaurants, we split the word clouds by award level
+          (including Bib Gourmand) and, for starred restaurants, by the same cuisine groups used in the map. We
+          removed generic words that don't describe the restaurant (like 'restaurant', 'kitchen', 'room', 'well' and
+          'may') so the more meaningful words stand out. We chose word clouds on purpose: this section is meant to
+          give an exploratory, at-a-glance feel for how Michelin talks about restaurants, not to compare exact word
+          counts, so we did not replace them with a bar chart of word frequencies.
+        </p>
+        <p>The award levels split along the same line as price. Bib Gourmand descriptions are about specific, casual
+          food: 'chicken', 'pork', 'fried', 'rice' and 'spot' are the largest words. Starred descriptions instead
+          focus on the meal as an experience: 'tasting', 'cooking', 'team' and 'ingredients' appear at every star
+          level, which reflects how common tasting menus are at starred restaurants. Across star levels, 1-star
+          descriptions focus on the format of the meal, like 'counter' and 'tasting'. At 2 stars, 'service' and
+          'team' become the largest words, and at 3 stars, words like 'technique', 'mastery' and 'farm' appear,
+          pointing to craft and sourcing.
         </p>
         <p>The cuisine groups show bigger differences. Japanese restaurants are described with 'omakase', 'nigiri' and
           'counter', Latin American restaurants with 'corn', 'tortilla' and 'mole', and Korean restaurants with
@@ -177,22 +225,22 @@
       <figure>
         <div class="plate">
           <img class="static-chart" src="charts/wordcloud_stars.png"
-            alt="Three word clouds of starred restaurant descriptions, one each for 1-star, 2-star and 3-star restaurants.">
+            alt="Four word clouds of restaurant descriptions, one each for Bib Gourmand, 1-star, 2-star and 3-star restaurants.">
         </div>
-        <figcaption>Most common words in starred restaurant descriptions, split by star level. Larger words appear
-          more often. n is the number of restaurants in each group.</figcaption>
+        <figcaption>Most common words in restaurant descriptions, split by award level and colored with the
+          same award colors as the Sankey and cuisine charts (gray for Bib Gourmand). Larger words appear more often. n is the number of restaurants in each group.</figcaption>
       </figure>
       <figure>
         <div class="plate">
           <img class="static-chart" src="charts/wordcloud_cuisine.png"
             alt="Nine word clouds of starred restaurant descriptions, one for each cuisine group used in the map.">
         </div>
-        <figcaption>Most common words in starred restaurant descriptions, split by the same cuisine groups as the
-          map. Larger words appear more often. n is the number of restaurants in each group.</figcaption>
+        <figcaption>Most common words in starred restaurant descriptions, split by the same cuisine groups (and
+          colors) as the map. Larger words appear more often. n is the number of restaurants in each group.</figcaption>
       </figure>
     </section>
 
-    <section>
+    <section id="cuisines">
       <div class="prose">
         <h2>Which cuisines have the most Michelin stars?</h2>
         <p>Using the same cuisine groups as the map, Contemporary / Creative is the leading cuisine among Michelin
@@ -221,23 +269,30 @@
       </figure>
     </section>
 
-    <section class="prose">
+    <section id="conclusion" class="prose">
       <h2>Conclusion</h2>
       <p class="lede">
         In conclusion, while we cannot draw causation from our charts, there are certainly many factors that may play a role in a restaurant gaining Michelin recognition.
         An aspiring Michelin chef can use our data to understand what cuisine types, descriptions, and locations may gain them a Michelin star. 
         From our charts we can learn that Michelin starred restaurants are concentrated in a few metropolitan areas, like New York City, Los Angeles, San Francisco, Miami, and Washington, DC. 
-        The states with the most Michelin starred restaurants are California and New York. Most restaurants that have received a Bib Gourmand have a price tier of 2, with a few restaurants in tiers 1 and 3 and none in tier 4. 
-        As the price tier increases, the amount of stars seems to increase as well, and higher star counts appear only at the highest price tiers. 
+        The states with the most Michelin starred restaurants are California and New York. Most restaurants that have received a Bib Gourmand have a price tier of 2 (345 of 447), with the rest in tiers 1 and 3 and none in tier 4. 
+        As the price tier increases, the number of stars increases as well: all 16 three-star restaurants and 39 of the 40 two-star restaurants are in the $$$$ tier, and only 7 starred restaurants are priced at $$. So while price cannot buy a star, almost every restaurant with two or three stars is in the most expensive tier. 
         The most common cuisine is Contemporary/Creative, and Japanese restaurants are common at 1 star but rare at the top.
-
-        We learned a lot from this project so far and are looking forward to receiving feedback to continue improving our site.
+      </p>
+      <p>
+        So, are Michelin restaurants accessible? Price cannot buy a star, but a star is almost never affordable: only
+        7 of the 275 starred restaurants (about 3%) are priced at $$, none are priced at $, and 242 (88%) are in the
+        most expensive tier. Michelin does recognize affordable restaurants, but through the Bib Gourmand instead of
+        stars, and even then most Bib Gourmands are $$ (345 of 447) rather than $ (66). Geographically, recognition is
+        limited to the few regions Michelin inspects, so diners outside those cities have no starred options nearby.
+        The guide that started as a free handbook for every traveler now mostly points to expensive meals in a few
+        big cities.
       </p>
     </section>
 
   </main>
 
-  <footer class="prose">
+  <footer id="references" class="prose">
     <h2>References</h2>
     <ul class="ref-list">
       <li>
@@ -265,19 +320,136 @@
     // To add a chart: add a <div id="vis-something"> above and a line here.
     const charts = {
       "#vis-map": "charts/map.json",
-      "#vis-price": "charts/price.json",
       "#vis-cuisine": "charts/starsbycuisine.json",
       "#vis-states": "charts/states.json"
     };
 
-    for (const [target, spec] of Object.entries(charts)) {
-      vegaEmbed(target, spec, { actions: false }).catch(() => {
-        document.querySelector(target).innerHTML =
-          `<p class="vis-error">Couldn't load <code>${spec}</code>. Check that the file
-           exists and that the page is running from a local server or GitHub Pages,
-           not opened directly as a file.</p>`;
-      });
+    // Altair can't make a map projection zoomable, so for the map we add Vega
+    // signals that grow/shift the box the projection is fit into:
+    // scroll to zoom (toward the cursor), drag to pan, double-click to reset.
+    function addMapZoom(vg) {
+      const full = "[0, 0, width, height]";
+      vg.signals = (vg.signals || []).concat([
+        { name: "zoomDown", value: null, on: [
+          { events: "mousedown", update: "xy()" },
+          { events: "window:mouseup", update: "null" }
+        ] },
+        { name: "zoomStart", value: null, on: [
+          { events: "mousedown", update: "slice(zoomBox)" }
+        ] },
+        { name: "zoomDrag", value: [0, 0], on: [
+          { events: "[mousedown, window:mouseup] > window:mousemove!",
+            update: "zoomDown ? [x() - zoomDown[0], y() - zoomDown[1]] : [0, 0]" }
+        ] },
+        { name: "zoomAnchor", value: [0, 0], on: [
+          { events: "wheel", update: "xy()" }
+        ] },
+        { name: "zoomFactor", value: 1, on: [
+          { events: "wheel!", force: true,
+            update: "pow(1.002, -event.deltaY * pow(16, event.deltaMode))" }
+        ] },
+        { name: "zoomBox", init: full, on: [
+          { events: { signal: "zoomDrag" },
+            update: "zoomStart ? [zoomStart[0] + zoomDrag[0], zoomStart[1] + zoomDrag[1], zoomStart[2] + zoomDrag[0], zoomStart[3] + zoomDrag[1]] : zoomBox" },
+          { events: { signal: "zoomFactor" },
+            update: "(zoomBox[2] - zoomBox[0]) * zoomFactor <= width ? " + full + " : " +
+                    "[zoomAnchor[0] + (zoomBox[0] - zoomAnchor[0]) * zoomFactor, zoomAnchor[1] + (zoomBox[1] - zoomAnchor[1]) * zoomFactor, " +
+                    " zoomAnchor[0] + (zoomBox[2] - zoomAnchor[0]) * zoomFactor, zoomAnchor[1] + (zoomBox[3] - zoomAnchor[1]) * zoomFactor]" },
+          { events: "dblclick", update: full }
+        ] }
+      ]);
+      for (const p of vg.projections || []) {
+        delete p.size;
+        p.extent = { signal: "[[zoomBox[0], zoomBox[1]], [zoomBox[2], zoomBox[3]]]" };
+      }
+      return vg;
     }
+
+    // One type system for every chart, matching the site (see the type scale in style.css):
+    // Archivo throughout; 16px bold titles, 13px semibold axis/legend titles, 12px labels.
+    const ink = "#1D2229", muted = "#474F5A";
+    const chartFont = 'Archivo, "Helvetica Neue", Arial, sans-serif';
+    const chartTheme = {
+      font: chartFont,
+      title: { fontSize: 16, fontWeight: 700, color: ink, anchor: "start", offset: 12,
+               subtitleFontSize: 13, subtitleColor: muted },
+      axis: { labelFontSize: 12, labelColor: muted, titleFontSize: 13, titleFontWeight: 600,
+              titleColor: ink, titlePadding: 10 },
+      legend: { labelFontSize: 12, labelColor: muted, titleFontSize: 13, titleFontWeight: 600,
+                titleColor: ink },
+      header: { labelFontSize: 13, labelColor: ink, titleFontSize: 13, titleFontWeight: 600 },
+      text: { font: chartFont, fontSize: 12 }
+    };
+
+    // Vega measures text when it lays out a chart, so wait for the web font first
+    // (otherwise legends are sized for the fallback font).
+    const fontsReady = Promise.all(
+      ["400 12px Archivo", "600 13px Archivo", "700 16px Archivo"].map(f => document.fonts.load(f))
+    ).catch(() => {});
+
+    for (const [target, spec] of Object.entries(charts)) {
+      const opts = { actions: false, renderer: "svg", config: chartTheme };
+      if (target === "#vis-map") opts.patch = addMapZoom;
+      fontsReady
+        .then(() => fetch(spec).then(r => r.json()))
+        .then(s => {
+          // the theme wins over the default font settings Altair writes into each file
+          s.config = Object.assign({}, s.config, chartTheme);
+          return vegaEmbed(target, s, opts);
+        })
+        .then(() => {
+          // the star filter shows ★ icons; give screen readers words instead ("2 stars", not "black star black star")
+          for (const input of document.querySelectorAll(`${target} .vega-bind-radio input`)) {
+            const n = Number(input.value);
+            if (n) input.setAttribute("aria-label", n === 1 ? "1 star" : `${n} stars`);
+          }
+        })
+        .catch(() => {
+          document.querySelector(target).innerHTML =
+            `<p class="vis-error">Couldn't load <code>${spec}</code>. Check that the file
+             exists and that the page is running from a local server or GitHub Pages,
+             not opened directly as a file.</p>`;
+        });
+    }
+    // Light / dark toggle: starts from the system setting, then remembers the reader's choice.
+    const themeToggle = document.getElementById("theme-toggle");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+    const sunIcon = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    const moonIcon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+    const isDark = () => (document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+    function updateToggle() {
+      const dark = isDark();
+      // the button names the mode it switches to
+      themeToggle.querySelector(".theme-label").textContent = dark ? "Light mode" : "Dark mode";
+      themeToggle.querySelector("svg").innerHTML = dark ? sunIcon : moonIcon;
+      themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.setAttribute("aria-pressed", String(dark));
+    }
+    themeToggle.addEventListener("click", () => {
+      const next = isDark() ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      updateToggle();
+    });
+    systemDark.addEventListener("change", updateToggle);
+    updateToggle();
+
+    // Highlight the nav link for the section currently on screen.
+    const navLinks = new Map(
+      [...document.querySelectorAll(".site-nav a")].map(a => [a.hash.slice(1), a])
+    );
+    const navObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const a of navLinks.values()) a.removeAttribute("aria-current");
+        const link = navLinks.get(entry.target.id);
+        link.setAttribute("aria-current", "true");
+        // on phones the nav scrolls sideways: slide the current link to the middle (horizontal only, so the page isn't moved)
+        const list = link.closest("ul");
+        list.scrollTo({ left: link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2, behavior: "smooth" });
+      }
+    }, { rootMargin: "-30% 0px -60% 0px" });   // a section counts as "current" when it crosses the upper third of the screen
+    for (const id of navLinks.keys()) navObserver.observe(document.getElementById(id));
   </script>
 </body>
 
